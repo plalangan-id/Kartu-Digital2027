@@ -43,7 +43,113 @@
     }
 
     /* =========================================
-       SEKAT 3: HEADER
+       SEKAT 3: PORTAL SCANNER / INPUT ID AWAL
+    ========================================= */
+    .portal-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: var(--bg-app);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .portal-gate.open {
+      display: flex;
+    }
+
+    .portal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .portal-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #fff;
+    }
+
+    .portal-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .portal-status {
+      margin: 12px 0 6px;
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+
+    .portal-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: var(--bg-app);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 10px 0 8px;
+    }
+
+    .portal-error {
+      min-height: 18px;
+      font-size: 0.76rem;
+      color: var(--belum);
+      margin-bottom: 8px;
+    }
+
+    .portal-btn-main {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #111;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .portal-btn-main:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .portal-quick-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .portal-btn-sec {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid #2f384a;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       SEKAT 4: HEADER & PROFIL WARGA
     ========================================= */
     .app-header {
       text-align: center;
@@ -65,9 +171,6 @@
       letter-spacing: 0.4px;
     }
 
-    /* =========================================
-       SEKAT 4: PANEL PROFIL WARGA & PROGRESS
-    ========================================= */
     .profile-wrap {
       max-width: 520px;
       margin: 4px auto 8px;
@@ -85,67 +188,19 @@
       align-items: center;
     }
 
-    .profile-nama {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .profile-id {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-
+    .profile-nama { font-size: 0.98rem; font-weight: 700; color: #fff; }
+    .profile-id { font-size: 0.75rem; color: var(--text-muted); margin-top: 1px; }
     .profile-nominal-box { text-align: right; }
-
-    .profile-nominal-label {
-      font-size: 0.65rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .profile-nominal {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
+    .profile-nominal-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .profile-nominal { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
     .progress-area { grid-column: 1 / -1; }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .progress-count {
-      font-weight: 700;
-      color: var(--lunas);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bg-card-sub);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #059669, var(--lunas));
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 5px; }
+    .progress-count { font-weight: 700; color: var(--lunas); }
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--bg-card-sub); border: 1px solid var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #059669, var(--lunas)); border-radius: 999px; transition: width 0.25s ease; }
 
     /* =========================================
-       SEKAT 5: PIL BULAN
+       SEKAT 5: PIL BULAN & KARTU SWIPER
     ========================================= */
     .month-pills {
       display: flex;
@@ -167,37 +222,12 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .pill-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
+    .pill-btn.is-lunas { border-color: var(--lunas); color: var(--lunas); }
+    .pill-btn.active.is-lunas { background: var(--lunas); color: #fff; }
 
-    .pill-btn.active {
-      background: var(--accent);
-      color: #111;
-      border-color: var(--accent);
-    }
-
-    .pill-btn.is-lunas {
-      border-color: var(--lunas);
-      color: var(--lunas);
-    }
-
-    .pill-btn.active.is-lunas {
-      background: var(--lunas);
-      color: #fff;
-    }
-
-    /* =========================================
-       SEKAT 6: KARTU SWIPER
-    ========================================= */
-    .swiper-section {
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto;
-      overflow: hidden;
-    }
-
-    .swiper {
-      width: 100%;
-      padding: 22px 0 32px;
-    }
+    .swiper-section { width: 100%; max-width: 900px; margin: 0 auto; overflow: hidden; }
+    .swiper { width: 100%; padding: 22px 0 32px; }
 
     .swiper-slide {
       width: clamp(232px, 72vw, 292px);
@@ -227,18 +257,8 @@
     .bg-5 { background: linear-gradient(160deg, #093028, #237a57); }
     .bg-6 { background: linear-gradient(160deg, #3b2421, #8e6c88); }
 
-    .card-top small {
-      display: block;
-      font-size: 0.72rem;
-      opacity: 0.82;
-      letter-spacing: 1px;
-    }
-
-    .card-top h2 {
-      font-size: 1.65rem;
-      margin-top: 4px;
-    }
-
+    .card-top small { display: block; font-size: 0.72rem; opacity: 0.82; letter-spacing: 1px; }
+    .card-top h2 { font-size: 1.65rem; margin-top: 4px; }
     .card-body { margin: 8px 0; }
 
     .badge-status {
@@ -251,18 +271,10 @@
       background: rgba(0, 0, 0, 0.3);
       margin-bottom: 8px;
     }
-
     .badge-status.lunas { background: var(--lunas); color: #fff; }
     .badge-status.belum { background: var(--belum); color: #fff; }
+    .card-date { font-size: 0.78rem; opacity: 0.9; }
 
-    .card-date {
-      font-size: 0.78rem;
-      opacity: 0.9;
-    }
-
-    /* =========================================
-       SEKAT 7: TOMBOL AKSI KARTU
-    ========================================= */
     .btn-bayar {
       width: 100%;
       border: none;
@@ -274,15 +286,10 @@
       background: #fff;
       color: #111;
     }
-
-    .btn-bayar:disabled {
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
-      cursor: default;
-    }
+    .btn-bayar:disabled { background: rgba(255, 255, 255, 0.22); color: #fff; cursor: default; }
 
     /* =========================================
-       SEKAT 8: TOMBOL BAWAH (3 TOMBOL)
+       SEKAT 6: TOMBOL BAWAH (3 TOMBOL)
     ========================================= */
     .bottom-bar {
       position: fixed;
@@ -311,15 +318,10 @@
       white-space: nowrap;
       cursor: pointer;
     }
-
-    .action-btn.primary {
-      background: var(--accent);
-      color: #111;
-      border-color: var(--accent);
-    }
+    .action-btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
 
     /* =========================================
-       SEKAT 9: FULL SCREEN RIWAYAT & KAS
+       SEKAT 7: FULL SCREEN RIWAYAT & KAS
     ========================================= */
     .full-page {
       position: fixed;
@@ -329,7 +331,6 @@
       display: none;
       flex-direction: column;
     }
-
     .full-page.open { display: flex; }
 
     .page-topbar {
@@ -378,47 +379,17 @@
       padding: 10px 12px calc(24px + env(safe-area-inset-bottom));
     }
 
-    .rekap-wrap {
-      padding: 8px 12px 6px;
-      background: var(--bg-app);
-      border-bottom: 1px solid #1e2430;
-    }
-
+    .rekap-wrap { padding: 8px 12px 6px; background: var(--bg-app); border-bottom: 1px solid #1e2430; }
     .rekap-bar-top { display: flex; gap: 6px; margin-bottom: 6px; }
+    .rekap-select { padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-surface); color: #fff; font-size: 0.74rem; }
 
-    .rekap-select {
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: #fff;
-      font-size: 0.74rem;
-    }
-
-    .rekap-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.72rem;
-      background: var(--bg-surface);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .rekap-table th, .rekap-table td {
-      border: 1px solid var(--border);
-      padding: 5px 8px;
-    }
-
+    .rekap-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; background: var(--bg-surface); border-radius: 8px; overflow: hidden; }
+    .rekap-table th, .rekap-table td { border: 1px solid var(--border); padding: 5px 8px; }
     .rekap-table th { color: var(--text-muted); font-weight: 600; text-align: left; width: 50%; }
     .rekap-table td { font-weight: 700; color: var(--lunas); text-align: right; }
 
     .riwayat-list { display: flex; flex-direction: column; gap: 8px; }
-    .riwayat-item {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
+    .riwayat-item { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
     .riwayat-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
     .riwayat-nama { font-size: 0.9rem; font-weight: 700; color: #fff; }
     .riwayat-id { font-size: 0.72rem; color: var(--text-muted); margin-left: 4px; }
@@ -426,53 +397,15 @@
     .riwayat-bar-track { width: 100%; height: 7px; border-radius: 999px; background: #0b0d11; overflow: hidden; }
     .riwayat-bar-fill { height: 100%; background: var(--lunas); border-radius: 999px; }
 
-    .kas-month-strip {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      padding: 8px 12px;
-      border-bottom: 1px solid #1e2430;
-      scrollbar-width: none;
-    }
+    .kas-month-strip { display: flex; gap: 5px; overflow-x: auto; padding: 8px 12px; border-bottom: 1px solid #1e2430; scrollbar-width: none; }
     .kas-month-strip::-webkit-scrollbar { display: none; }
-
-    .kas-m-btn {
-      flex: 0 0 auto;
-      padding: 5px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .kas-m-btn { flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-muted); font-size: 0.68rem; font-weight: 600; cursor: pointer; }
     .kas-m-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
 
-    .kas-strip-1row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      padding: 8px 12px;
-      background: #12161d;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.7rem;
-    }
-
-    .kas-cell {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 7px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-      min-width: 0;
-    }
+    .kas-strip-1row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 12px; background: #12161d; border-bottom: 1px solid var(--border); font-size: 0.7rem; }
+    .kas-cell { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 7px; display: flex; justify-content: space-between; align-items: center; gap: 4px; min-width: 0; }
     .kas-cell span { color: var(--text-muted); font-size: 0.64rem; }
     .kas-cell strong { font-size: 0.7rem; white-space: nowrap; }
-
     .kas-masuk { color: var(--lunas); }
     .kas-keluar { color: var(--belum); }
     .kas-sisa { color: var(--accent); }
@@ -482,27 +415,13 @@
     .kas-table th { background: #141820; color: var(--text-muted); font-weight: 600; text-align: left; }
     .kas-table td.num, .kas-table th.num { text-align: right; white-space: nowrap; }
 
-    .kas-form-bottom {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 10px;
-    }
+    .kas-form-bottom { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 10px; }
     .kas-form-bottom h3 { font-size: 0.78rem; margin-bottom: 6px; }
     .kas-row { display: grid; grid-template-columns: 92px 1fr; gap: 6px; margin-bottom: 6px; }
-    .kas-input, .kas-select {
-      width: 100%;
-      padding: 7px 8px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: var(--bg-app);
-      color: #fff;
-      font-size: 0.78rem;
-    }
+    .kas-input, .kas-select { width: 100%; padding: 7px 8px; border-radius: 8px; border: 1px solid #334155; background: var(--bg-app); color: #fff; font-size: 0.78rem; }
 
     /* =========================================
-       SEKAT 10: MODAL PIN & SCAN QR
+       SEKAT 8: MODAL PIN
     ========================================= */
     .modal-backdrop {
       position: fixed;
@@ -515,36 +434,41 @@
       z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 360px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-    }
+    .modal-box { width: 100%; max-width: 360px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center; }
     .modal-box h3 { font-size: 1.05rem; margin-bottom: 8px; }
-    .modal-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: var(--bg-app);
-      color: #fff;
-      font-size: 1rem;
-      text-align: center;
-      margin: 10px 0;
-    }
+    .modal-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: var(--bg-app); color: #fff; font-size: 1rem; text-align: center; margin: 10px 0; }
     .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
   </style>
 </head>
 <body>
 
+  <!-- ===== SEKAT HTML 1: PORTAL SCANNER / INPUT ID AWAL ===== -->
+  <section class="portal-gate open" id="portal-gate" aria-label="Portal ID Rumah">
+    <div class="portal-box">
+      <h1 class="portal-title">KARTU DIGITAL 2027</h1>
+      <p class="portal-sub">Dsun.Plalangan Ds.Prodo</p>
+      <div class="portal-status" id="portal-status">Memuat data warga...</div>
+
+      <input type="text" id="portal-input-id" class="portal-input"
+             placeholder="SCAN / KETIK ID (RMH-001)"
+             onkeydown="if(event.key==='Enter') masukDariPortal()">
+      <div class="portal-error" id="portal-error"></div>
+
+      <button type="button" class="portal-btn-main" id="btn-portal-masuk" onclick="masukDariPortal()" disabled>
+        Buka Kartu
+      </button>
+
+      <div class="portal-quick-row">
+        <button type="button" class="portal-btn-sec" onclick="bukaRiwayat()">Riwayat</button>
+        <button type="button" class="portal-btn-sec" onclick="bukaKas()">Kas (PIN)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEKAT HTML 2: HALAMAN KARTU ===== -->
   <header class="app-header">
     <h1 class="app-title">KARTU DIGITAL 2027</h1>
-    <p class="app-subtitle" id="sync-status">Dsun.Plalangan Ds.Prodo • Memuat...</p>
+    <p class="app-subtitle" id="sync-status">Dsun.Plalangan Ds.Prodo</p>
   </header>
 
   <section class="profile-wrap">
@@ -578,11 +502,12 @@
   </main>
 
   <div class="bottom-bar">
-    <button type="button" class="action-btn primary" onclick="bukaModal('modal-scan')">Scan QR</button>
+    <button type="button" class="action-btn primary" onclick="bukaPortal()">Ganti ID / QR</button>
     <button type="button" class="action-btn" onclick="bukaRiwayat()">Riwayat</button>
     <button type="button" class="action-btn" onclick="bukaKas()">Kas</button>
   </div>
 
+  <!-- ===== SEKAT HTML 3: MODAL PIN ===== -->
   <div class="modal-backdrop" id="modal-pin">
     <div class="modal-box">
       <h3 id="pin-title">Konfirmasi</h3>
@@ -596,18 +521,7 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="modal-scan">
-    <div class="modal-box">
-      <h3>Scan QR / Cari ID Rumah</h3>
-      <p style="font-size:0.8rem;color:#94a3b8;">Masukkan ID Rumah (misal: RMH-001)</p>
-      <input type="text" id="input-id" class="modal-input" placeholder="Contoh: RMH-001">
-      <div class="modal-actions">
-        <button type="button" class="action-btn" onclick="tutupModal('modal-scan')">Tutup</button>
-        <button type="button" class="action-btn primary" onclick="gantiWarga()">Buka Kartu</button>
-      </div>
-    </div>
-  </div>
-
+  <!-- ===== SEKAT HTML 4: FULL SCREEN RIWAYAT ===== -->
   <section class="full-page" id="page-riwayat" aria-label="Riwayat Warga 2027">
     <div class="page-topbar">
       <button type="button" class="icon-back" onclick="tutupPage('page-riwayat')" aria-label="Kembali">←</button>
@@ -645,6 +559,7 @@
     </div>
   </section>
 
+  <!-- ===== SEKAT HTML 5: FULL SCREEN KAS / ANGGARAN ===== -->
   <section class="full-page" id="page-kas" aria-label="Kas dan Anggaran">
     <div class="page-topbar">
       <button type="button" class="icon-back" onclick="tutupPage('page-kas')" aria-label="Kembali">←</button>
@@ -697,7 +612,6 @@
        SEKAT JS 1: KONFIGURASI API GS
     ========================================= */
     const API_URL = "https://script.google.com/macros/s/AKfycbwp4Sjep4VWLq9zwQExx1H0WyEuymwRTB3hDOFHBSvHYcfyXgIe6kYYSGEzsKcFijG2/exec";
-    const PIN_ADMIN = "1234";
     const NAMA_BULAN = [
       "Januari", "Februari", "Maret", "April", "Mei", "Juni",
       "Juli", "Agustus", "September", "Oktober", "November", "Desember"
@@ -709,7 +623,6 @@
     let pendingAction = null;
     let swiper = null;
     let activeKasBulan = "all";
-    let sessionPin = "";
 
     function formatRupiah(angka) {
       return "Rp " + Number(angka || 0).toLocaleString("id-ID");
@@ -740,27 +653,67 @@
     }
 
     async function muatWarga() {
+      const portalStatus = document.getElementById("portal-status");
+      const btnMasuk = document.getElementById("btn-portal-masuk");
       setStatus("Sinkronisasi...");
+
       try {
         const json = await apiGet({ action: "all" });
         if (!json.ok) throw new Error(json.error || "Gagal memuat warga");
         DATA_WARGA = json.warga || {};
-        const keys = Object.keys(DATA_WARGA);
-        if (keys.length) {
-          if (!DATA_WARGA[activeId]) activeId = keys[0];
-          renderAll(0);
+        const total = Object.keys(DATA_WARGA).length;
+
+        if (total > 0) {
+          portalStatus.textContent = `Terhubung Sheets (${total} warga)`;
+          btnMasuk.disabled = false;
           setStatus("Terhubung Sheets");
+
+          const lastId = localStorage.getItem("kd2027_last_id");
+          if (lastId && DATA_WARGA[lastId]) {
+            document.getElementById("portal-input-id").value = lastId;
+          }
         } else {
+          portalStatus.textContent = "Sheet Warga masih kosong";
           setStatus("Sheet Warga kosong");
         }
       } catch (err) {
+        portalStatus.textContent = "Gagal konek Google Sheets";
         setStatus("Gagal konek GS");
         console.error(err);
       }
     }
 
     /* =========================================
-       SEKAT JS 2: RENDER PROFIL, KARTU & PIL
+       SEKAT JS 2: PORTAL ID & NAVIGASI
+    ========================================= */
+    function bukaPortal() {
+      document.getElementById("portal-error").textContent = "";
+      document.getElementById("portal-input-id").value = activeId || "";
+      document.getElementById("portal-gate").classList.add("open");
+      setTimeout(() => document.getElementById("portal-input-id").focus(), 100);
+    }
+
+    function masukDariPortal() {
+      const id = document.getElementById("portal-input-id").value.trim().toUpperCase();
+      const errEl = document.getElementById("portal-error");
+      if (!id) {
+        errEl.textContent = "Masukkan atau scan ID Rumah dulu.";
+        return;
+      }
+      if (!DATA_WARGA[id]) {
+        errEl.textContent = `ID "${id}" tidak ditemukan di sheet Warga.`;
+        return;
+      }
+
+      errEl.textContent = "";
+      activeId = id;
+      localStorage.setItem("kd2027_last_id", id);
+      document.getElementById("portal-gate").classList.remove("open");
+      renderAll(0);
+    }
+
+    /* =========================================
+       SEKAT JS 3: RENDER PROFIL, KARTU & PIL
     ========================================= */
     function renderProfil(warga) {
       const lunasCount = hitungLunas(warga);
@@ -779,16 +732,14 @@
       if (!warga) return;
       renderProfil(warga);
 
-      const pillsEl = document.getElementById("month-pills");
-      pillsEl.innerHTML = warga.bulan.map((b, idx) => `
+      document.getElementById("month-pills").innerHTML = warga.bulan.map((b, idx) => `
         <button type="button" class="pill-btn ${b.status === "LUNAS" ? "is-lunas" : ""} ${idx === stayIndex ? "active" : ""}"
                 onclick="lompatBulan(${idx})">
           ${b.nama.slice(0, 3).toUpperCase()} ${b.status === "LUNAS" ? "✓" : ""}
         </button>
       `).join("");
 
-      const wrapperEl = document.getElementById("card-wrapper");
-      wrapperEl.innerHTML = warga.bulan.map((b, idx) => {
+      document.getElementById("card-wrapper").innerHTML = warga.bulan.map((b, idx) => {
         const bgClass = "bg-" + ((idx % 6) + 1);
         const isLunas = b.status === "LUNAS";
         return `
@@ -837,7 +788,7 @@
     }
 
     /* =========================================
-       SEKAT JS 3: PIN & AKSI KE GS
+       SEKAT JS 4: PIN & AKSI KE GS
     ========================================= */
     function bukaModalPin(judul, label) {
       document.getElementById("pin-title").textContent = judul;
@@ -888,7 +839,6 @@
             document.getElementById("pin-error").textContent = json.error || "PIN salah!";
             return;
           }
-          sessionPin = pin;
           DATA_KAS = json.kas || [];
           tutupModal("modal-pin");
           renderKasMonthStrip();
@@ -906,7 +856,6 @@
             document.getElementById("pin-error").textContent = json.error || "Gagal simpan";
             return;
           }
-          sessionPin = pin;
           if (json.warga) DATA_WARGA = json.warga;
           tutupModal("modal-pin");
           renderAll(pendingAction.index);
@@ -929,7 +878,6 @@
             document.getElementById("pin-error").textContent = json.error || "Gagal simpan kas";
             return;
           }
-          sessionPin = pin;
           DATA_KAS = json.kas || [];
           document.getElementById("kas-nominal").value = "";
           document.getElementById("kas-ket").value = "";
@@ -946,19 +894,8 @@
     }
 
     /* =========================================
-       SEKAT JS 4: SCAN, RIWAYAT & KAS
+       SEKAT JS 5: RIWAYAT & KAS
     ========================================= */
-    function gantiWarga() {
-      const id = document.getElementById("input-id").value.trim().toUpperCase();
-      if (!DATA_WARGA[id]) {
-        alert("ID tidak ditemukan di sheet Warga.");
-        return;
-      }
-      activeId = id;
-      tutupModal("modal-scan");
-      renderAll(0);
-    }
-
     function bukaRiwayat() {
       const sel = document.getElementById("riwayat-bulan-select");
       if (sel && !sel.options.length) {

@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>KARTU DIGITAL 2027 - Dsun.Plalangan Ds.Prodo</title>
 
-  <!-- ===== SEKAT 1: LIBRARY SWIPER (CDN) ===== -->
+  <!-- ===== SEKAT 1: LIBRARY SWIPER & SCANNER (CDN) ===== -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" defer></script>
 
   <style>
     /* =========================================
@@ -43,7 +44,7 @@
     }
 
     /* =========================================
-       SEKAT 3: PORTAL SCANNER / INPUT ID AWAL
+       SEKAT 3: PORTAL SCAN 1 KOTAK (1:1 SQUARE)
     ========================================= */
     .portal-gate {
       position: fixed;
@@ -63,11 +64,11 @@
 
     .portal-box {
       width: 100%;
-      max-width: 380px;
+      max-width: 340px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px 18px;
+      padding: 22px 18px;
       text-align: center;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
     }
@@ -75,40 +76,57 @@
     .portal-title {
       font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       color: #fff;
     }
 
     .portal-sub {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
+      margin-bottom: 16px;
     }
 
-    .portal-status {
-      margin: 12px 0 6px;
-      font-size: 0.74rem;
-      color: var(--accent);
-    }
-
-    .portal-input {
+    .portal-scan-square {
+      position: relative;
       width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #0b0d11;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portal-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portal-scan-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
       padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      background: var(--bg-app);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-align: center;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin: 10px 0 8px;
+      pointer-events: none;
+    }
+
+    .portal-scan-placeholder.hide {
+      display: none;
     }
 
     .portal-error {
       min-height: 18px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--belum);
       margin-bottom: 8px;
     }
@@ -120,7 +138,7 @@
       border: none;
       background: var(--accent);
       color: #111;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -128,24 +146,6 @@
     .portal-btn-main:disabled {
       opacity: 0.55;
       cursor: wait;
-    }
-
-    .portal-quick-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .portal-btn-sec {
-      padding: 10px 8px;
-      border-radius: 10px;
-      border: 1px solid #2f384a;
-      background: var(--bg-app);
-      color: var(--text-main);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     /* =========================================
@@ -442,26 +442,22 @@
 </head>
 <body>
 
-  <!-- ===== SEKAT HTML 1: PORTAL SCANNER / INPUT ID AWAL ===== -->
-  <section class="portal-gate open" id="portal-gate" aria-label="Portal ID Rumah">
+  <!-- ===== SEKAT HTML 1: PORTAL SCAN 1 KOTAK ===== -->
+  <section class="portal-gate open" id="portal-gate" aria-label="Portal Scan">
     <div class="portal-box">
-      <h1 class="portal-title">KARTU DIGITAL 2027</h1>
-      <p class="portal-sub">Dsun.Plalangan Ds.Prodo</p>
-      <div class="portal-status" id="portal-status">Memuat data warga...</div>
+      <h1 class="portal-title">Kartu Digital 2027</h1>
+      <p class="portal-sub">Dsun Plalangan Ds Prodo</p>
 
-      <input type="text" id="portal-input-id" class="portal-input"
-             placeholder="SCAN / KETIK ID (RMH-001)"
-             onkeydown="if(event.key==='Enter') masukDariPortal()">
+      <div class="portal-scan-square">
+        <video id="portal-video" class="portal-video" autoplay muted playsinline></video>
+        <div class="portal-scan-placeholder" id="portal-placeholder">Memuat...</div>
+      </div>
+
       <div class="portal-error" id="portal-error"></div>
 
-      <button type="button" class="portal-btn-main" id="btn-portal-masuk" onclick="masukDariPortal()" disabled>
-        Buka Kartu
+      <button type="button" class="portal-btn-main" id="btn-portal-scan" onclick="togglePortalScan()" disabled>
+        Scan
       </button>
-
-      <div class="portal-quick-row">
-        <button type="button" class="portal-btn-sec" onclick="bukaRiwayat()">Riwayat</button>
-        <button type="button" class="portal-btn-sec" onclick="bukaKas()">Kas (PIN)</button>
-      </div>
     </div>
   </section>
 
@@ -624,6 +620,10 @@
     let swiper = null;
     let activeKasBulan = "all";
 
+    let scanStream = null;
+    let scanTimer = null;
+    let scanZxing = null;
+
     function formatRupiah(angka) {
       return "Rp " + Number(angka || 0).toLocaleString("id-ID");
     }
@@ -653,8 +653,8 @@
     }
 
     async function muatWarga() {
-      const portalStatus = document.getElementById("portal-status");
-      const btnMasuk = document.getElementById("btn-portal-masuk");
+      const btnScan = document.getElementById("btn-portal-scan");
+      const ph = document.getElementById("portal-placeholder");
       setStatus("Sinkronisasi...");
 
       try {
@@ -664,52 +664,98 @@
         const total = Object.keys(DATA_WARGA).length;
 
         if (total > 0) {
-          portalStatus.textContent = `Terhubung Sheets (${total} warga)`;
-          btnMasuk.disabled = false;
+          ph.textContent = "Tekan tombol Scan untuk membuka kamera";
+          btnScan.disabled = false;
           setStatus("Terhubung Sheets");
-
-          const lastId = localStorage.getItem("kd2027_last_id");
-          if (lastId && DATA_WARGA[lastId]) {
-            document.getElementById("portal-input-id").value = lastId;
-          }
         } else {
-          portalStatus.textContent = "Sheet Warga masih kosong";
+          ph.textContent = "Sheet Warga masih kosong";
           setStatus("Sheet Warga kosong");
         }
       } catch (err) {
-        portalStatus.textContent = "Gagal konek Google Sheets";
+        ph.textContent = "Gagal konek Google Sheets";
         setStatus("Gagal konek GS");
         console.error(err);
       }
     }
 
     /* =========================================
-       SEKAT JS 2: PORTAL ID & NAVIGASI
+       SEKAT JS 2: PORTAL SCAN 1:1 & NAVIGASI
     ========================================= */
     function bukaPortal() {
       document.getElementById("portal-error").textContent = "";
-      document.getElementById("portal-input-id").value = activeId || "";
       document.getElementById("portal-gate").classList.add("open");
-      setTimeout(() => document.getElementById("portal-input-id").focus(), 100);
     }
 
-    function masukDariPortal() {
-      const id = document.getElementById("portal-input-id").value.trim().toUpperCase();
+    function prosesHasilScan(raw) {
+      const id = String(raw || "").trim().toUpperCase();
       const errEl = document.getElementById("portal-error");
-      if (!id) {
-        errEl.textContent = "Masukkan atau scan ID Rumah dulu.";
-        return;
-      }
       if (!DATA_WARGA[id]) {
-        errEl.textContent = `ID "${id}" tidak ditemukan di sheet Warga.`;
+        errEl.textContent = `ID "${id}" tidak ditemukan.`;
         return;
       }
 
+      stopPortalScan();
       errEl.textContent = "";
       activeId = id;
       localStorage.setItem("kd2027_last_id", id);
       document.getElementById("portal-gate").classList.remove("open");
       renderAll(0);
+    }
+
+    async function togglePortalScan() {
+      const video = document.getElementById("portal-video");
+      const ph = document.getElementById("portal-placeholder");
+      const btn = document.getElementById("btn-portal-scan");
+      const errEl = document.getElementById("portal-error");
+
+      if (scanStream || scanZxing) {
+        stopPortalScan();
+        return;
+      }
+
+      errEl.textContent = "";
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        video.srcObject = scanStream;
+        ph.classList.add("hide");
+        btn.textContent = "Stop Scan";
+
+        if ("BarcodeDetector" in window) {
+          const detector = new BarcodeDetector({
+            formats: ["qr_code", "code_128", "code_39", "ean_13"]
+          });
+          scanTimer = setInterval(async () => {
+            if (video.readyState < 2) return;
+            const codes = await detector.detect(video);
+            if (codes[0]?.rawValue) prosesHasilScan(codes[0].rawValue);
+          }, 300);
+        } else if (window.ZXing) {
+          scanZxing = new ZXing.BrowserMultiFormatReader();
+          scanZxing.decodeFromVideoElement(video, (result) => {
+            if (result?.getText) prosesHasilScan(result.getText());
+          });
+        } else {
+          errEl.textContent = "Browser tidak mendukung scanner.";
+        }
+      } catch (err) {
+        errEl.textContent = "Kamera tidak bisa dibuka: " + err.message;
+        stopPortalScan();
+      }
+    }
+
+    function stopPortalScan() {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+      if (scanZxing) { try { scanZxing.reset(); } catch (_) {} scanZxing = null; }
+      if (scanStream) { scanStream.getTracks().forEach((t) => t.stop()); scanStream = null; }
+      const video = document.getElementById("portal-video");
+      const ph = document.getElementById("portal-placeholder");
+      const btn = document.getElementById("btn-portal-scan");
+      if (video) video.srcObject = null;
+      if (ph) { ph.textContent = "Tekan tombol Scan untuk membuka kamera"; ph.classList.remove("hide"); }
+      if (btn) btn.textContent = "Scan";
     }
 
     /* =========================================

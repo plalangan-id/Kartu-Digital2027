@@ -664,9 +664,15 @@
         const total = Object.keys(DATA_WARGA).length;
 
         if (total > 0) {
-          ph.textContent = "Tekan tombol Scan untuk membuka kamera";
+          ph.textContent = "Membuka kamera...";
           btnScan.disabled = false;
           setStatus("Terhubung Sheets");
+          // AUTO-START KAMERA SAAT DATA SIAP
+          setTimeout(() => {
+            if (document.getElementById("portal-gate").classList.contains("open")) {
+              togglePortalScan();
+            }
+          }, 300);
         } else {
           ph.textContent = "Sheet Warga masih kosong";
           setStatus("Sheet Warga kosong");
@@ -684,6 +690,12 @@
     function bukaPortal() {
       document.getElementById("portal-error").textContent = "";
       document.getElementById("portal-gate").classList.add("open");
+      // AUTO-START KAMERA SAAT TOMBOL "Ganti ID / QR" DIKLIK
+      setTimeout(() => {
+        if (!scanStream && !scanZxing) {
+          togglePortalScan();
+        }
+      }, 200);
     }
 
     function prosesHasilScan(raw) {
@@ -754,10 +766,9 @@
       const ph = document.getElementById("portal-placeholder");
       const btn = document.getElementById("btn-portal-scan");
       if (video) video.srcObject = null;
-      if (ph) { ph.textContent = "Tekan tombol Scan untuk membuka kamera"; ph.classList.remove("hide"); }
+      if (ph) { ph.textContent = "Menyiapkan kamera..."; ph.classList.remove("hide"); }
       if (btn) btn.textContent = "Scan";
     }
-
     /* =========================================
        SEKAT JS 3: RENDER PROFIL, KARTU & PIL
     ========================================= */

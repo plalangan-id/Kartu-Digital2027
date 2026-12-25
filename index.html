@@ -728,7 +728,11 @@
       errEl.textContent = "";
       try {
         scanStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
+          video: {
+            facingMode: { ideal: "environment" },
+            width: { ideal: 480 },
+            height: { ideal: 480 }
+          },
           audio: false
         });
         video.srcObject = scanStream;
@@ -743,7 +747,7 @@
             if (video.readyState < 2) return;
             const codes = await detector.detect(video);
             if (codes[0]?.rawValue) prosesHasilScan(codes[0].rawValue);
-          }, 300);
+          }, 500); // Jeda 500ms agar HP tidak berat
         } else if (window.ZXing) {
           scanZxing = new ZXing.BrowserMultiFormatReader();
           scanZxing.decodeFromVideoElement(video, (result) => {
